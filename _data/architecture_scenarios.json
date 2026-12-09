@@ -1,0 +1,245 @@
+{
+  "styles": {
+    "title": "Compare Atlas Commerce deployments",
+    "intro": "Switch styles and trace where the same four capabilities run. Each row represents a path or dependency.",
+    "scenes": [
+      {
+        "title": "Monolith",
+        "description": "The four capabilities share one deployable application. A deployment replaces the application as a unit.",
+        "flows": [
+          [
+            "Customer",
+            "Atlas application: Orders · Inventory · ERP · Notifications"
+          ],
+          [
+            "Atlas application",
+            "Application database"
+          ],
+          [
+            "Atlas ERP Integration",
+            "External ERP"
+          ]
+        ],
+        "signal": "A slow ERP call can occupy shared resources if the request path waits for it."
+      },
+      {
+        "title": "Modular monolith",
+        "description": "The application still deploys as a unit. Each capability owns its logic and exposes a narrow contract.",
+        "flows": [
+          [
+            "Customer",
+            "Order Processing module",
+            "Inventory Management contract"
+          ],
+          [
+            "Order Processing module",
+            "Committed order event",
+            "ERP Integration / Customer Notifications"
+          ],
+          [
+            "Orders / Inventory",
+            "Owned data within one database instance"
+          ]
+        ],
+        "signal": "Package or architecture tests can detect dependency leaks. Process-level failures can still affect all modules."
+      },
+      {
+        "title": "Microservices",
+        "description": "The capabilities have separate deployment boundaries and control their data through service contracts.",
+        "flows": [
+          [
+            "Customer",
+            "Order service",
+            "Inventory service API"
+          ],
+          [
+            "Order service",
+            "Kafka order events",
+            "ERP Integration / Notifications services"
+          ],
+          [
+            "Orders / Inventory services",
+            "Their respective owned stores"
+          ]
+        ],
+        "signal": "Notification consumers can scale separately. Callers must handle partial failure at network boundaries."
+      }
+    ]
+  },
+  "communication": {
+    "title": "Trace communication at Atlas Commerce",
+    "intro": "Switch interaction styles and compare what the caller knows when it receives a response.",
+    "scenes": [
+      {
+        "title": "Synchronous request and response",
+        "description": "Order Processing waits for Inventory Management to return a reservation decision.",
+        "flows": [
+          [
+            "Orders",
+            "Reserve stock request",
+            "Inventory"
+          ],
+          [
+            "Inventory",
+            "Commit reservation",
+            "Inventory store"
+          ],
+          [
+            "Inventory",
+            "Reservation result",
+            "Waiting Orders caller"
+          ]
+        ],
+        "signal": "A timeout can leave the outcome unknown. Query by reservation ID or retry with the same idempotency key."
+      },
+      {
+        "title": "Asynchronous event delivery",
+        "description": "Order Processing commits an order and an outbox record locally. A publisher sends the event and consumers catch up independently.",
+        "flows": [
+          [
+            "Orders",
+            "Commit order and outbox record",
+            "Orders store"
+          ],
+          [
+            "Outbox publisher",
+            "OrderAccepted event",
+            "Kafka topic"
+          ],
+          [
+            "Kafka topic",
+            "Separate consumer groups",
+            "ERP Integration / Customer Notifications"
+          ]
+        ],
+        "signal": "Broker acknowledgement confirms a publish according to broker settings. It does not confirm that all downstream effects finished."
+      }
+    ]
+  },
+  "migration": {
+    "title": "Step through the Atlas Commerce migration",
+    "intro": "Advance a stage and determine who handles each capability and what must be true before proceeding.",
+    "scenes": [
+      {
+        "title": "Baseline the monolith",
+        "description": "Establish capability ownership, integration tests and latency, error-rate and notification backlog baselines.",
+        "flows": [
+          [
+            "Client",
+            "Atlas monolith",
+            "Orders · Inventory · ERP · Notifications"
+          ]
+        ],
+        "signal": "Proceed only after a measurable problem and a proposed extraction boundary are clear."
+      },
+      {
+        "title": "Introduce the seam",
+        "description": "Keep customer-facing order requests on the monolith. Create an owned notification interface and publish accepted orders via an outbox.",
+        "flows": [
+          [
+            "Client",
+            "Monolith order endpoint",
+            "Orders + outbox"
+          ],
+          [
+            "Outbox publisher",
+            "Kafka",
+            "Shadow notification consumer"
+          ]
+        ],
+        "signal": "Compare shadow results with production outcomes while the shadow consumer suppresses external sends."
+      },
+      {
+        "title": "Route a small cohort",
+        "description": "Route notification work for one cohort to the new service. Legacy Notifications still owns sends for the rest. ERP Integration and Inventory stay in the monolith.",
+        "flows": [
+          [
+            "Atlas order events",
+            "Routing rule: designated cohort",
+            "Notification service"
+          ],
+          [
+            "Atlas order events",
+            "Routing rule: remaining cohort",
+            "Monolith Notifications"
+          ]
+        ],
+        "signal": "Record a stable notification ID and enforce a single sender. Check duplicates, delay and provider errors before widening the cohort."
+      },
+      {
+        "title": "Cut over and retire",
+        "description": "Expand the cohort after verifying the service owns notification state. Remove the old path only after reconciling pending work and rehearsing recovery.",
+        "flows": [
+          [
+            "All order events",
+            "Notification service",
+            "Notification store and provider"
+          ],
+          [
+            "Client",
+            "Monolith",
+            "Orders · Inventory · ERP"
+          ]
+        ],
+        "signal": "Routing back alone cannot undo a sent message. Preserve the deduplication ledger and reconcile in-flight work during rollback."
+      }
+    ]
+  },
+  "stack": {
+    "title": "Runtime architecture",
+    "scenes": [
+      {
+        "title": "Runtime layers",
+        "description": "Read from external interfaces to application logic, runtime packaging and platform services.",
+        "flows": [
+          [
+            "Interfaces",
+            "Customer API · ERP transport · notification provider"
+          ],
+          [
+            "Application",
+            "Spring Boot capabilities · Camel integration routes"
+          ],
+          [
+            "Language and runtime",
+            "Java 25 code · JVM executing class files"
+          ],
+          [
+            "Packaging and orchestration",
+            "Docker image · containers managed by Kubernetes"
+          ],
+          [
+            "External state and messaging",
+            "Owned data stores · Kafka topics"
+          ]
+        ]
+      }
+    ]
+  },
+  "delivery": {
+    "title": "Delivery pipeline",
+    "scenes": [
+      {
+        "title": "Jenkins pipeline",
+        "description": "The pipeline produces one tested image and promotes that same artifact through environments.",
+        "flows": [
+          [
+            "Commit",
+            "Jenkins build and tests",
+            "Build Docker image"
+          ],
+          [
+            "Image digest",
+            "Registry",
+            "Staging deployment"
+          ],
+          [
+            "Smoke checks and approval",
+            "Production rollout",
+            "Observe or roll back"
+          ]
+        ]
+      }
+    ]
+  }
+}

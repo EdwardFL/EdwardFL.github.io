@@ -7,3 +7,30 @@ lost-updates:
       feedback: "Correct. The second write overwrites the first with the same value. One increment is lost."
     - choice: "0, because writing requires an explicit lock."
       feedback: "An ordinary write can occur without a lock. Here both threads store 1. A shared lock would prevent this overlap."
+architecture-styles:
+  question: "Atlas creates four deployable services, but every schema change still requires a synchronized release. What best describes this design?"
+  options:
+    - choice: "Independent microservices, because each has a container."
+      feedback: "Separate containers change deployment topology. The shared schema still forces release coordination."
+    - choice: "A distributed monolith."
+      feedback: "Correct. Atlas has network and operational costs while retaining tight release and data coupling."
+    - choice: "A modular monolith."
+      feedback: "A modular monolith keeps the modules in one application deployment. Atlas already has four deployable services."
+architecture-communication:
+  question: "Orders times out while requesting a stock reservation. What should it infer?"
+  options:
+    - choice: "The reservation definitely failed."
+      feedback: "Inventory may have committed the reservation before its response was lost."
+    - choice: "The reservation definitely succeeded."
+      feedback: "A timeout alone provides no evidence of a commit."
+    - choice: "The result is unknown. Check the outcome or retry using the same request identity."
+      feedback: "Correct. An idempotent retry or outcome query can resolve uncertainty without duplicating reservations."
+architecture-migration:
+  question: "Atlas detects duplicate emails in its first migration cohort. What is the safest immediate response?"
+  options:
+    - choice: "Expand the cohort to gather more data."
+      feedback: "That increases the number of customers exposed to an already known failure."
+    - choice: "Pause the rollout and reconcile pending work and sent messages before replay."
+      feedback: "Correct. Changing routing cannot reverse prior sends. Reconcile ownership and stable notification IDs first."
+    - choice: "Restart both notification implementations so they replay all order events."
+      feedback: "Uncoordinated replay can repeat sends. A single owner and deduplication are required for safe recovery."

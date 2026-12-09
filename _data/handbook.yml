@@ -1,4 +1,5 @@
 pilot_sequence: [java-25-baseline, lost-updates, module-boundaries]
+home_lessons: [introduction-to-software-architecture, java-25-baseline, lost-updates, module-boundaries]
 catalog:
   - id: linux
     title: "Computer Science and Linux Fundamentals"

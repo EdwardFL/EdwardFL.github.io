@@ -35,7 +35,8 @@ end
 
 lessons = documents("_lessons/*/*.md")
 by_id = {}
-routes = ["/learn/", "/posts/linux-essentials/"]
+landing_routes = ["/", "/learn/", "/posts/linux-essentials/", "/archives/", "/categories/", "/tags/"]
+routes = landing_routes.dup
 routes.concat(modules.keys.map { |path| "/learn/#{File.basename(path, '.md')}/" })
 orders = {}
 
@@ -69,11 +70,27 @@ by_id.each_key { |id| visit.call(id, []) }
 sequence = handbook.fetch("pilot_sequence")
 check(sequence.uniq == sequence, "Duplicate pilot lesson")
 sequence.each { |id| visit.call(id, []) }
+home_ids = handbook.fetch("home_lessons")
+check(home_ids.uniq == home_ids, "Duplicate homepage lesson")
+home_ids.each { |id| visit.call(id, []) }
+track = read_yaml(File.read("_data/architecture_track.yml")).fetch("topics")
+track.each do |topic|
+  id = topic["lesson"]
+  check(by_id.dig(id, "module") == "architecture", "Invalid architecture track entry: #{id}") if id
+end
 
 quizzes = read_yaml(File.read("_data/handbook_quizzes.yml"))
+scenarios = JSON.parse(File.read("_data/architecture_scenarios.json"))
 lessons.each_key do |path|
-  File.read(path).scan(/include handbook\/quiz\.html id="([^"]+)"/).flatten.each do |id|
+  source = File.read(path)
+  source.scan(/include handbook\/quiz\.html id="([^"]+)"/).flatten.each do |id|
     check(quizzes.key?(id), "Unknown quiz #{id} in #{path}")
+  end
+  source.scan(/include handbook\/(scenarios|diagram)\.html id="([^"]+)"/).each do |component, id|
+    scenes = scenarios.dig(id, "scenes")
+    expected = component == "scenarios" ? 2 : 1
+    check(scenes && scenes.size >= expected && scenes.all? { |scene| !scene.fetch("flows").empty? },
+          "Invalid #{component} #{id} in #{path}")
   end
 end
 
@@ -88,11 +105,17 @@ check(catalog_page.css(".handbook-catalog > li").size == catalog_ids.size, "Inco
 first_lesson = by_id.fetch(sequence.first)
 start_url = "#{base_url}/learn/#{first_lesson.fetch('module')}/#{sequence.first}/"
 check(catalog_page.at_css(".handbook-actions a")&.[]("href") == start_url, "Invalid handbook start link")
+home = Nokogiri::HTML5(File.read(File.join(root, "index.html")))
+home_urls = home.css(".roadmap-lesson h3 a").map { |link| link["href"] }
+expected_home_urls = home_ids.map { |id| "#{base_url}/learn/#{by_id.fetch(id).fetch('module')}/#{id}/" }
+check(home_urls == expected_home_urls, "Homepage learning cards are incomplete")
+check(home.css(".roadmap-home a").any? { |link| link["href"] == "#{base_url}/learn/" },
+      "Homepage is missing the roadmap link")
 
 index = JSON.parse(File.read(File.join(root, "assets/js/data/search.json")))
 urls = index.map { |entry| entry.fetch("url") }
 check(urls.uniq == urls, "Duplicate search URLs")
-(routes - ["/learn/"]).each do |route|
+(routes - landing_routes).each do |route|
   check(urls.include?(base_url + route), "Missing search entry: #{base_url + route}")
 end
 

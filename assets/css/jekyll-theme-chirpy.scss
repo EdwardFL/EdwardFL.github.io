@@ -60,6 +60,74 @@
   padding-inline-start: 1.5rem;
 }
 
+body:has(.roadmap-home) #panel-wrapper {
+  display: none !important;
+}
+
+body:has(.roadmap-home) #main-wrapper main {
+  width: 100%;
+}
+
+.roadmap-lead {
+  max-width: 46ch;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
+.roadmap-lessons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin-block: 1rem 2rem;
+}
+
+.roadmap-lesson {
+  padding: 1.15rem;
+  border: 1px solid var(--main-border-color, currentColor);
+  border-radius: 0.65rem;
+  background: var(--card-bg);
+}
+
+.roadmap-lesson h3,
+.roadmap-lesson p {
+  margin-block: 0 0.6rem;
+}
+
+.roadmap-context {
+  color: var(--text-muted-color);
+  font-size: 0.9rem;
+}
+
+.architecture-activity .form-select {
+  width: auto;
+  max-width: 100%;
+}
+
+.architecture-flows {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.architecture-flows li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-block: 0.65rem;
+}
+
+.architecture-node {
+  min-width: 0;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--main-border-color, currentColor);
+  border-radius: 0.4rem;
+  background: var(--card-bg);
+}
+
+.architecture-signal,
+.architecture-caption {
+  font-weight: 600;
+}
+
 #sidebar .site-title {
   font-size: 1.3rem;
   white-space: normal;

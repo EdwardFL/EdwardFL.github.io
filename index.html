@@ -1,4 +1,30 @@
 ---
-layout: home
-# Index page
+layout: page
+title: Senior Java Backend Roadmap
 ---
+
+<div class="handbook roadmap-home">
+  <p class="roadmap-lead">Learn how Java backend systems work, then use that understanding to make architecture and migration decisions.</p>
+  <div class="handbook-actions">
+    {% assign architecture = site.modules | where: 'module_id', 'architecture' | first %}
+    <a class="btn btn-primary" href="{{ '/learn/' | relative_url }}">Explore the learning roadmap</a>
+    <a class="btn btn-outline-primary" href="{{ architecture.url | relative_url }}">Software Architecture track</a>
+  </div>
+
+  <section aria-labelledby="home-learn">
+    <h2 id="home-learn">Learn</h2>
+    <div class="roadmap-lessons">
+      {% for lesson_id in site.data.handbook.home_lessons %}
+        {% assign lesson = site.lessons | where: 'lesson_id', lesson_id | first %}
+        {% assign module_page = site.modules | where: 'module_id', lesson.module | first %}
+        <article class="roadmap-lesson">
+          <p class="roadmap-context">{{ module_page.short_title | default: module_page.title | escape }}</p>
+          <h3><a href="{{ lesson.url | relative_url }}">{{ lesson.title | escape }}</a></h3>
+          <p>{{ lesson.summary | escape }}</p>
+          <span data-handbook-status="{{ lesson.lesson_id | escape }}" hidden>Complete</span>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% include handbook/script.html %}

@@ -1,0 +1,6 @@
+{% assign diagram = site.data.architecture_scenarios[include.id] %}
+<figure class="handbook handbook-panel">
+  <figcaption class="architecture-caption">{{ diagram.title | escape }}</figcaption>
+  {% assign scene = diagram.scenes | first %}
+  {% include handbook/scene.html scene=scene %}
+</figure>

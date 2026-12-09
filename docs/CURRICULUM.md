@@ -16,7 +16,7 @@ Begin with Linux processes, networking, SQL and test isolation. Study Java 25 an
 6. **Databases, SQL and Persistence** — justify index, query, transaction and persistence choices.
 7. **Spring and Spring Boot** — explain dependency injection, configuration, transactions and observability. Pilot lesson: `module-boundaries`.
 8. **Testing and Debugging** — select unit, integration and contract tests and interpret diagnostic evidence.
-9. **Software Architecture and Microservices** — evaluate boundaries, extraction decisions and rollback.
+9. **Software Architecture and Microservices** — evaluate boundaries, extraction decisions and rollback. See the [12-topic architecture track](ARCHITECTURE_TRACK.md).
 10. **Apache Camel and Enterprise Integration** — design routes, transformations and failure policies.
 11. **Apache Kafka and Event-Driven Architecture** — reason about partitions, groups, offsets, lag and replay.
 12. **Docker and Containerization** — build reproducible images and explain runtime isolation.

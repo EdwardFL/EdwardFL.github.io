@@ -1,0 +1,20 @@
+{% assign activity = site.data.architecture_scenarios[include.id] %}
+<section class="handbook handbook-panel architecture-activity" aria-labelledby="{{ include.id }}-heading" data-handbook-scenarios>
+  <h3 id="{{ include.id }}-heading">{{ activity.title | escape }}</h3>
+  <p>{{ activity.intro | escape }}</p>
+  <div class="handbook-actions" data-scenario-controls hidden>
+    <label for="{{ include.id }}-select">Scenario</label>
+    <select class="form-select" id="{{ include.id }}-select" data-scenario-select>
+      {% for scene in activity.scenes %}<option value="{{ forloop.index0 }}">{{ scene.title | escape }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-outline-secondary" type="button" data-scenario-previous>Previous</button>
+    <button class="btn btn-outline-secondary" type="button" data-scenario-next>Next</button>
+  </div>
+  <p class="visually-hidden" data-scenario-announcement role="status"></p>
+  {% for scene in activity.scenes %}
+    <div data-scenario-panel>
+      <h4>{{ scene.title | escape }}</h4>
+      {% include handbook/scene.html scene=scene %}
+    </div>
+  {% endfor %}
+</section>
