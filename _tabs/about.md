@@ -4,5 +4,6 @@ icon: fas fa-info-circle
 order: 4
 ---
 
-> Add Markdown syntax syntax syntax syntax syntax content to file `_tabs/about.md`{: .filepath } and it will show up on this page.
-{: .prompt-tip }
+Backend Engineering Handbook is an English-language knowledge base for developers preparing for senior Java backend work. Lessons explain the underlying behavior, then apply it to a scenario or exercise.
+
+The curriculum uses a fictional order-fulfillment system to make architecture and migration decisions concrete. Begin with the [learning roadmap]({{ '/learn/' | relative_url }}) or browse the [article archive]({{ '/archives/' | relative_url }}).

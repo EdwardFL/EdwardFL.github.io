@@ -1,0 +1,14 @@
+{% assign module_lessons = site.lessons | where: 'module', page.module_id | sort: 'order' %}
+<nav class="handbook" aria-label="Module lessons">
+  <p><a href="{{ '/learn/' | relative_url }}">All modules</a></p>
+  <h2>Lessons</h2>
+  <ol class="handbook-catalog">
+    {% for lesson in module_lessons %}
+      <li>
+        <a href="{{ lesson.url | relative_url }}">{{ lesson.title | escape }}</a>
+        <small>{{ lesson.summary | escape }} <span data-handbook-status="{{ lesson.lesson_id | escape }}" hidden>· Complete</span></small>
+      </li>
+    {% endfor %}
+  </ol>
+</nav>
+{% include handbook/script.html %}

@@ -1,0 +1,28 @@
+{% assign pilot_sequence = site.data.handbook.pilot_sequence %}
+{% assign previous_lesson = nil %}
+{% assign next_lesson = nil %}
+{% for lesson_id in pilot_sequence %}
+  {% if lesson_id == page.lesson_id %}
+    {% assign next_index = forloop.index %}
+    {% assign adjacent_id = pilot_sequence[next_index] %}
+    {% assign next_lesson = site.lessons | where: 'lesson_id', adjacent_id | first %}
+    {% break %}
+  {% endif %}
+  {% assign previous_lesson = site.lessons | where: 'lesson_id', lesson_id | first %}
+{% endfor %}
+{% unless pilot_sequence contains page.lesson_id %}
+  {% assign previous_lesson = nil %}
+{% endunless %}
+<div class="handbook lesson-footer" data-handbook-lesson="{{ page.lesson_id | escape }}">
+  <button type="button" class="btn btn-outline-primary" data-handbook-complete aria-pressed="false" hidden>Mark lesson complete</button>
+  <nav aria-label="Pilot lesson navigation" class="handbook-actions">
+    {% if previous_lesson %}
+      <a href="{{ previous_lesson.url | relative_url }}" rel="prev">Previous: {{ previous_lesson.title | escape }}</a>
+    {% endif %}
+    {% if next_lesson %}
+      <a href="{{ next_lesson.url | relative_url }}" rel="next">Next: {{ next_lesson.title | escape }}</a>
+    {% endif %}
+    <a href="{{ '/learn/' | relative_url }}">All modules</a>
+  </nav>
+</div>
+{% include handbook/script.html %}

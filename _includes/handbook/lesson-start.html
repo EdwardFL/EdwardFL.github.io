@@ -1,0 +1,21 @@
+{% assign current_module = site.modules | where: 'module_id', page.module | first %}
+<nav class="handbook" aria-label="Lesson location">
+  <a href="{{ '/learn/' | relative_url }}">Learn</a>
+  <span aria-hidden="true"> / </span>
+  <a href="{{ current_module.url | relative_url }}">{{ current_module.title | escape }}</a>
+</nav>
+<p class="handbook-intro">{{ page.summary | escape }}</p>
+{% if page.prerequisites.size > 0 %}
+<p>Before this lesson:
+  {% for prerequisite_id in page.prerequisites %}
+    {% assign prerequisite = site.lessons | where: 'lesson_id', prerequisite_id | first %}
+    <a href="{{ prerequisite.url | relative_url }}">{{ prerequisite.title | escape }}</a>{% unless forloop.last %}, {% endunless %}
+  {% endfor %}
+</p>
+{% endif %}
+<h2>Learning objectives</h2>
+<ul>
+  {% for objective in page.objectives %}
+    <li>{{ objective | escape }}</li>
+  {% endfor %}
+</ul>

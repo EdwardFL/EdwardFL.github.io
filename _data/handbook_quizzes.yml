@@ -1,0 +1,9 @@
+lost-updates:
+  question: "Both threads read 0 before either writes. What does the counter contain after both increment?"
+  options:
+    - choice: "2, because both increment operations finish."
+      feedback: "Both operations finish, but each computes 1 from its own snapshot of 0. The final counter is 1."
+    - choice: "1, because both threads store the same result."
+      feedback: "Correct. The second write overwrites the first with the same value. One increment is lost."
+    - choice: "0, because writing requires an explicit lock."
+      feedback: "An ordinary write can occur without a lock. Here both threads store 1. A shared lock would prevent this overlap."
