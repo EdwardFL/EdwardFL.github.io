@@ -1,0 +1,11 @@
+{% assign quiz = site.data.handbook_quizzes[include.id] %}
+<section class="handbook handbook-panel" aria-label="Knowledge check">
+  <h2>Knowledge check</h2>
+  <p>{{ quiz.question | escape }}</p>
+  {% for option in quiz.options %}
+    <details>
+      <summary>{{ option.choice | escape }}</summary>
+      <p>{{ option.feedback | escape }}</p>
+    </details>
+  {% endfor %}
+</section>

@@ -1,0 +1,67 @@
+---
+---
+
+@import 'main';
+
+.handbook-intro {
+  max-width: 62ch;
+  line-height: 1.65;
+}
+
+.handbook [hidden],
+.handbook-actions [hidden] {
+  display: none !important;
+}
+
+.handbook-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+  margin-block: 1rem;
+}
+
+.handbook button[aria-disabled='true'] {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.handbook :is(a, button, select, summary):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.handbook :is(button, select, summary),
+.handbook-actions .btn {
+  min-height: 2.75rem;
+}
+
+.handbook :is(.handbook-catalog li, details) {
+  padding-block: 0.55rem;
+}
+
+.handbook-catalog small {
+  display: block;
+}
+
+.handbook-panel,
+.lesson-footer {
+  margin-block: 1.5rem;
+  border-top: 1px solid var(--main-border-color, currentColor);
+  padding-block: 1rem;
+}
+
+.handbook-panel summary {
+  cursor: pointer;
+  align-content: center;
+}
+
+.handbook-trace {
+  padding-inline-start: 1.5rem;
+}
+
+#sidebar .site-title {
+  font-size: 1.3rem;
+  white-space: normal;
+  line-height: 1.25;
+}

@@ -1,0 +1,46 @@
+pilot_sequence: [java-25-baseline, lost-updates, module-boundaries]
+catalog:
+  - id: linux
+    title: "Computer Science and Linux Fundamentals"
+  - id: java
+    title: "Java Core, Java 25 and JVM Internals"
+    priority: true
+  - id: concurrency
+    title: "Concurrency, Multithreading and Virtual Threads"
+    priority: true
+  - id: design
+    title: "Software Engineering Principles and Design Patterns"
+  - id: networking
+    title: "Networking and Web Fundamentals"
+  - id: databases
+    title: "Databases, SQL and Persistence"
+  - id: spring
+    title: "Spring and Spring Boot"
+    priority: true
+  - id: testing
+    title: "Testing and Debugging"
+  - id: architecture
+    title: "Software Architecture and Microservices"
+    priority: true
+  - id: camel
+    title: "Apache Camel and Enterprise Integration"
+  - id: kafka
+    title: "Apache Kafka and Event-Driven Architecture"
+    priority: true
+  - id: docker
+    title: "Docker and Containerization"
+    priority: true
+  - id: kubernetes
+    title: "Kubernetes and Container Orchestration"
+    priority: true
+  - id: jenkins
+    title: "Jenkins and CI/CD"
+    priority: true
+  - id: distributed-systems
+    title: "Distributed Systems and System Design"
+  - id: security
+    title: "Backend Security"
+  - id: interviews
+    title: "Technical Interview Preparation"
+  - id: ai
+    title: "AI for Software Engineers"

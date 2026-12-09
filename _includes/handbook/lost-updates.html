@@ -1,0 +1,24 @@
+<section class="handbook handbook-panel" aria-label="Lost update simulation">
+  <h2>Step through an interleaving</h2>
+  <p>Predict the final counter, then step through both schedules. Each read saves a private snapshot for that thread.</p>
+  <div data-handbook-simulator hidden>
+    <div class="handbook-actions">
+      <label>Scenario
+        <select class="form-select" data-scenario>
+          <option value="race">Overlapping updates</option>
+          <option value="lock">One shared lock</option>
+        </select>
+      </label>
+      <button class="btn btn-primary" type="button" data-step>Step</button>
+      <button class="btn btn-outline-secondary" type="button" data-reset>Reset</button>
+    </div>
+    <p data-simulation-state></p>
+    <p data-simulation-feedback role="status"></p>
+    <ol class="handbook-trace" data-simulation-log aria-label="Events so far"></ol>
+  </div>
+  <details>
+    <summary>Read the schedules</summary>
+    <p>Overlapping updates: A reads 0, B reads 0, A writes 1, then B writes 1. The final count is 1.</p>
+    <p>With a shared lock: A reads 0 and writes 1 before releasing the lock. B then reads 1 and writes 2. The final count is 2.</p>
+  </details>
+</section>
