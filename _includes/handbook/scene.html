@@ -1,0 +1,14 @@
+<div class="architecture-scene">
+  <p>{{ include.scene.description | escape }}</p>
+  <ol class="architecture-flows" aria-label="Diagram paths">
+    {% for flow in include.scene.flows %}
+      <li>
+        {% for node in flow %}
+          {% unless forloop.first %}<span class="architecture-arrow" aria-hidden="true">→</span><span class="visually-hidden">then</span>{% endunless %}
+          <span class="architecture-node">{{ node | escape }}</span>
+        {% endfor %}
+      </li>
+    {% endfor %}
+  </ol>
+  {% if include.scene.signal %}<p class="architecture-signal">{{ include.scene.signal | escape }}</p>{% endif %}
+</div>

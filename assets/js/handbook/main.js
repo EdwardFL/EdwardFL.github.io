@@ -1,4 +1,5 @@
 import { progressStore } from "./progress.js";
+import { setupScenarios } from "./scenarios.js";
 
 function setupProgress() {
   let storage;
@@ -111,6 +112,9 @@ async function setupSimulation(root) {
 }
 
 setupProgress();
+for (const activity of document.querySelectorAll("[data-handbook-scenarios]")) {
+  setupScenarios(activity);
+}
 for (const simulator of document.querySelectorAll("[data-handbook-simulator]")) {
   setupSimulation(simulator).catch(error => console.error("Could not load handbook simulation.", error));
 }

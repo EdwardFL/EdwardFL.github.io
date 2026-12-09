@@ -17,7 +17,7 @@ versions: [Spring Modulith 2.2]
 
 ## Start with one deployment
 
-Consider a Spring Boot application that accepts orders and schedules fulfillment. Orders decides when an order is accepted and owns writes to order records. Fulfillment owns its queue and decides how to schedule a shipment. Each module has a public contract and private implementation. Spring Modulith can derive a logical module model and verify structural dependencies.
+At Atlas Commerce, a fictional enterprise integration company, consider a Spring Boot application that accepts orders and schedules fulfillment. Orders decides when an order is accepted and owns writes to order records. Fulfillment owns its queue and decides how to schedule a shipment. Each module has a public contract and private implementation. Spring Modulith can derive a logical module model and verify structural dependencies.
 
 The counter lesson showed what can go wrong when two threads update the same variable. Here the boundary answers a different question: which part of the application has authority to change order status? Within that owner, transactions and database constraints still matter for competing requests.
 

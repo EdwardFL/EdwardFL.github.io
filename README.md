@@ -1,6 +1,6 @@
 # Backend Engineering Handbook
 
-A theory-first learning site for senior Java backend engineering, built with Jekyll and Chirpy. The Learn tab starts the curriculum. Existing articles remain in the blog.
+A theory-first learning site for senior Java backend engineering, built with Jekyll and Chirpy. The homepage introduces the roadmap. The [Software Architecture track plan](docs/ARCHITECTURE_TRACK.md) describes the Atlas Commerce pilot and its follow-up lessons.
 
 ## Develop locally
 

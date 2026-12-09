@@ -1,0 +1,26 @@
+topics:
+  - title: Architecture fundamentals
+    lesson: introduction-to-software-architecture
+    outcome: Compare styles and decide whether Atlas Commerce has a reason to distribute.
+  - title: Monolithic architecture
+    outcome: Trace request execution, shared transactions and failure propagation in a single deployment.
+  - title: Modular monoliths
+    outcome: Set module contracts and enforce dependency and data boundaries.
+  - title: Microservices architecture
+    outcome: Explain independent deployments, service ownership and distributed costs.
+  - title: Coupling and cohesion
+    outcome: Identify dependencies in code, data, time and release coordination.
+  - title: Service boundaries and Domain-Driven Design
+    outcome: Discover bounded contexts from business language and invariants.
+  - title: Synchronous and asynchronous communication
+    outcome: Select interactions based on timing, delivery and caller expectations.
+  - title: Data ownership and distributed transactions
+    outcome: Reason about local commits, outbox publishing, compensation and reconciliation.
+  - title: Scalability and resilience
+    outcome: Diagnose bottlenecks and contain failures using measurable objectives.
+  - title: Enterprise integration patterns
+    outcome: Place routing, translation, deduplication and error handling at explicit boundaries.
+  - title: Monolith-to-microservices migration
+    outcome: Plan incremental extraction, coexistence, cutover and recovery.
+  - title: Senior-level architectural decision-making
+    outcome: Write and revisit a decision using constraints, alternatives, evidence and reversal cost.

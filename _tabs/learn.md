@@ -5,7 +5,7 @@ order: 0
 ---
 
 <div class="handbook">
-  <p class="handbook-intro">Study how Java backend systems behave, then apply those ideas to a fictional order-fulfillment system as it evolves from a modular monolith.</p>
+  <p class="handbook-intro">Study Java backend fundamentals and follow Atlas Commerce through the decisions behind a monolith-to-microservices migration.</p>
   {% assign first_lesson_id = site.data.handbook.pilot_sequence | first %}
   {% assign first_lesson = site.lessons | where: 'lesson_id', first_lesson_id | first %}
   <div class="handbook-actions">
@@ -20,7 +20,7 @@ order: 0
   <ol class="handbook-catalog">
     {% for entry in site.data.handbook.catalog %}
       {% assign module_page = site.modules | where: 'module_id', entry.id | first %}
-      <li>
+      <li id="{{ entry.id | escape }}">
         {% if module_page %}
           <a href="{{ module_page.url | relative_url }}">{{ entry.title | escape }}</a>
           <small>{{ module_page.summary | escape }}</small>
